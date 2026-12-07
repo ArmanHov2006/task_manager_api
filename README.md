@@ -89,7 +89,13 @@ task_manager_api/
    pip install -r requirements.txt
    ```
 
-4. **Run the backend server:**
+4. **Set SECRET_KEY:**
+   The backend will not start without it. Put it in a `.env` file in the project root:
+   ```
+   SECRET_KEY=replace-with-a-long-random-string
+   ```
+
+5. **Run the backend server:**
    ```bash
    uvicorn main:app --reload
    ```
@@ -238,7 +244,7 @@ If you have a `start.bat` file, you can use it to start both servers:
 
 - **Authentication not working:** 
   - Check that the token is being stored in localStorage
-  - Verify the JWT secret key in `utils.py`
+  - Check that SECRET_KEY is set in `.env`
   - Check browser console for API errors
 
 ## Development
@@ -257,12 +263,12 @@ If you have a `start.bat` file, you can use it to start both servers:
 ## Environment Variables
 
 ### Backend
-Create a `.env` file in the project root (optional):
+Create a `.env` file in the project root (required):
 ```
-SECRET_KEY=your-secret-key-here-min-32-characters
+SECRET_KEY=replace-with-a-long-random-string
 ```
 
-If not provided, a default key will be used (not recommended for production).
+There is no default. The backend stops with an error if SECRET_KEY is not set.
 
 ### Frontend
 Create a `.env.local` file in the `frontend` directory (optional):
